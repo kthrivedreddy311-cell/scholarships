@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scholarship Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: beige;
+            margin: 0;
+            color: black
+        }
+
+        header {
+            background-color: antiquewhite;
+            color: black;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 70%;
+            margin: 30px auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            color: darkslategray;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid lightgrey;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: darkseagreen;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background-color: seagreen;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: honeydew;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: antiquewhite;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Scholarship Management System</h1>
+    <p>Apply for scholarships and check your eligibility</p>
+</header>
+
+<div class="container">
+
+    <h2>Student Application Form</h2>
+
+    <form id="scholarshipForm">
+
+        <label>Student Name:</label>
+        <input type="text" id="name" placeholder="Enter your name" required>
+
+        <label>Register Number:</label>
+        <input type="text" id="regno" placeholder="Enter register number" required>
+
+        <label>Department:</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option value="CSE">Computer Science</option>
+            <option value="ECE">Electronics</option>
+            <option value="EEE">Electrical</option>
+            <option value="IT">Information Technology</option>
+        </select>
+
+        <label>Annual Family Income (Rs):</label>
+        <input type="number" id="income" placeholder="Enter family income" required>
+
+        <label>12th Percentage:</label>
+        <input type="number" id="percentage" placeholder="Enter percentage" min="0" max="100" required>
+
+        <label>Category:</label>
+        <select id="category" required>
+            <option value="">Select Category</option>
+            <option value="OC">OC</option>
+            <option value="BC">BC</option>
+            <option value="MBC">MBC</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+        </select>
+
+<label>Select Scholarship:</label>
+
+<label>Select Scholarship:</label>
+
+<select id="scholarship" required>
+    <option value="">Select Scholarship</option>
+
+    <option value="https://scholarships.gov.in/">
+        National Scholarship Portal
+    </option>
+
+    <option value="https://jnanabhumi.ap.gov.in/">
+        Andhra Pradesh JnanaBhumi
+    </option>
+
+    <option value="https://scholarships.reliancefoundation.org/">
+        Reliance Foundation Scholarship
+    </option>
+
+    <option value="https://scholarships.gov.in/All-Scholarships">
+        PM-USP Central Sector Scholarship
+    </option>
+</select>
+
+<button type="button" onclick="visitScholarship()">
+    Visit Official Portal
+</button>
+
+
+        <button type="submit">Submit Application</button>
+
+    </form>
+
+    <div id="result"></div>
+
+</div>
+
+<footer>
+    <p>Scholarship Management System | Student Project</p>
+</footer>
+
+<script>
+
+document.getElementById("scholarshipForm").onsubmit = function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let regno = document.getElementById("regno").value;
+    let department = document.getElementById("department").value;
+    let income = Number(document.getElementById("income").value);
+    let percentage = Number(document.getElementById("percentage").value);
+    let category = document.getElementById("category").value;
+    let scholarship = document.getElementById("scholarship").value;
+
+    let status;
+
+    if (income <= 400000 && percentage >= 60) {
+        status = "Eligible for scholarship";
+    }
+    else {
+        status = "Not eligible based on the sample criteria";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h3>Application Details</h3>" +
+        "<p>Name: " + name + "</p>" +
+        "<p>Register Number: " + regno + "</p>" +
+        "<p>Department: " + department + "</p>" +
+        "<p>Family Income: Rs. " + income + "</p>" +
+        "<p>12th Percentage: " + percentage + "%</p>" +
+        "<p>Category: " + category + "</p>" +
+        "<p>Selected Scholarship: " + scholarship + "</p>" +
+        "<h3>" + status + "</h3>";
+
+};
+
+function visitScholarship() {
+
+    let link = document.getElementById("scholarship").value;
+
+    if (link == "") {
+        alert("Please select a scholarship first");
+    }
+    else {
+        window.open(link, "_blank");
+    }
+
+}
+
+
+</script>
+
+</body>
+</html>
